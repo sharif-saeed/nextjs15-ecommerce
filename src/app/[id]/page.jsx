@@ -1,8 +1,10 @@
-import Link from "next/link"
+import ProductDetailView from "./productDetailView"
+import { Suspense } from "react"
+import Spinner from "@/components/Spinner"
 
 export async function generateMetadata({params}){
 
-    let {id} = params
+    let {id} = await params
     let res = await fetch(`https://fakestoreapi.com/products/${id}`)
     let product = await res.json()
 
@@ -18,20 +20,10 @@ export async function generateMetadata({params}){
 
 export default async function ProductDetail({params}){
 
-    let {id} = params
-   let res = await fetch(`https://fakestoreapi.com/products/${id}`)
-   let product = await res.json()
-
+    let {id} = await params
     return(
-        <div className="product-detail">
-
-            <img src={product.image} />
-            <h2>{product.title}</h2>
-            <h4>{product.description}</h4>
-            <h5>{product.rating.rate}</h5>
-            <p>{product.price}</p>
-
-            <Link href="/">Back to shop</Link>
-        </div>
+        <Suspense fallback={<Spinner/>}>
+            <ProductDetailView id={id}/>
+        </Suspense>
     )
 }
