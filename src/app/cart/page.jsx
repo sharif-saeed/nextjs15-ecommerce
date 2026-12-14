@@ -1,4 +1,6 @@
+import { Suspense } from "react";
 import CartClientSide from "./CartClientSide";
+import Spinner from "@/components/Spinner";
 
 export function generateMetadata(){
     return {
@@ -13,6 +15,8 @@ export function generateMetadata(){
 
 export default function Cart(){
     return(
-        <CartClientSide/>
+        <Suspense fallback={<Spinner/>}>
+            <CartClientSide/>
+        </Suspense>
     )
 }
